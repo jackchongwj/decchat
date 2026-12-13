@@ -1,0 +1,33 @@
+<!-- Create group button at sidebar -->
+<button class="custom-button" (click)="showModal()">
+  <i class="custom-icon" nz-icon nzType="usergroup-add" nzTheme="outline"></i>
+  <span class="create-group-chat-text" *ngIf="!isCollapsed">Create Group Chat</span>
+</button>
+  
+<!-- Modal -->
+<nz-modal [(nzVisible)]="isVisible" nzTitle="Create Group"
+          (nzOnCancel)="handleCancel()" [nzCancelText]="'Cancel'" (nzOnOk)="handleOk()" [nzOkText]="'Create'">
+  <ng-container *nzModalContent>
+
+    <div>
+      <label for="roomName">Room Name:</label>
+      <input id="roomName" type="text" nz-input [(ngModel)]="roomName" [maxlength]="50"/>
+    </div>
+    
+    <div style="margin-top: 16px;">
+      <label for="privateChatUsers">Select Users:</label>
+      <nz-select id="privateChatUsers" style="width: 100%;" nzMode="multiple" [(ngModel)]="selectedUsers">
+        <nz-option *ngFor="let user of privateChat" [nzLabel]="user.ChatRoomName" [nzValue]="user.UserId"></nz-option>  
+      </nz-select>
+    </div>
+  </ng-container>
+
+  <div nz-row nzGutter="16">
+    <div nz-col nzSpan="12">
+      <button nz-button nzType="default" (click)="handleCancel()">Cancel</button>
+    </div>
+    <div nz-col nzSpan="12">
+      <button nz-button nzType="primary" (click)="handleOk()">Create</button>
+    </div>
+  </div>
+</nz-modal>
