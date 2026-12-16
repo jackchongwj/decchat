@@ -3,6 +3,8 @@
 A full-stack real-time chat app with one-to-one and group chats, friend requests, file and image
 messages, and profile management.
 
+![DecChat group chat with a conversation list and messages](docs/chat.webp)
+
 | Layer     | Stack |
 | --------- | ----- |
 | Frontend  | Angular 17, ng-zorro-antd, SignalR client, SSR-ready |
